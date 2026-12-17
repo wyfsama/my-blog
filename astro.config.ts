@@ -22,10 +22,7 @@ export default defineConfig({
     '/2021/03/30/0.元素居中挑战/': '/posts/css-centering/',
   },
   base: SITE.base,
-  prefetch: {
-    prefetchAll: true,
-    defaultStrategy: 'viewport',
-  },
+  prefetch: false,
   vite: {
     plugins: [tailwindcss()],
     build: {

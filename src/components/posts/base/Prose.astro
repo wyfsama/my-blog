@@ -1,5 +1,7 @@
 ---
-import { POSTS_CONFIG } from '~/config'
+import '~/styles/markdown.css'
+import '~/styles/github-card.css'
+import { ANALYTICS_CONFIG, POSTS_CONFIG } from '~/config'
 import { cn } from '~/lib/utils'
 
 interface Props {
@@ -12,6 +14,10 @@ const { class: className } = Astro.props
 <div class={cn('markdown', className)} data-pagefind-body>
   <slot />
 </div>
+
+{ANALYTICS_CONFIG.vercount?.enabled && (
+  <script is:inline async src="https://events.vercount.one/js" data-astro-rerun></script>
+)}
 
 <script>
   /* medium-zoom */

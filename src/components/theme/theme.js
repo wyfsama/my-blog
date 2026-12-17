@@ -25,6 +25,7 @@
   function applyTheme(theme) {
     const isDark = resolveIsDark(theme)
 
+    root.dataset.theme = theme
     root.classList.toggle('dark', isDark)
     setThemeColor(document, isDark)
   }
@@ -80,11 +81,10 @@
     })
   }
 
-  window.__theme = {
-    applyTheme,
-    getStoredTheme,
-    setTheme,
-  }
+  const nextTheme = { light: 'dark', dark: 'system', system: 'light' }
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('#theme-toggle')) setTheme(nextTheme[getStoredTheme()])
+  })
 
   applyTheme(getStoredTheme())
 
@@ -98,6 +98,7 @@
     const theme = getStoredTheme()
     const isDark = resolveIsDark(theme)
 
+    event.newDocument.documentElement.dataset.theme = theme
     event.newDocument.documentElement.classList.toggle('dark', isDark)
     setThemeColor(event.newDocument, isDark)
   })

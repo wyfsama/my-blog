@@ -1,6 +1,5 @@
 ---
 import { HEADER_LINKS, SITE } from '~/config'
-import ThemeToggle from '~/components/theme/ThemeToggle'
 import SearchSwitch from '~/components/base/SearchSwitch.astro'
 ---
 
@@ -18,7 +17,21 @@ import SearchSwitch from '~/components/base/SearchSwitch.astro'
         </a>
       ))
     }
-    <SearchSwitch />
-    <ThemeToggle client:load />
+    <div class="contents" transition:persist="search">
+      <SearchSwitch />
+    </div>
+    <button type="button" id="theme-toggle" class="inline-flex size-5 cursor-pointer" aria-label="切换主题">
+      <span class="icon-[tabler--moon] size-5"></span>
+      <span class="icon-[tabler--sun] size-5"></span>
+      <span class="icon-[tabler--device-desktop-question] size-5"></span>
+    </button>
   </nav>
 </header>
+
+<style>
+  :global(html:not([data-theme='dark'], [data-theme='system'])) #theme-toggle span:not(:first-child),
+  :global(html[data-theme='dark']) #theme-toggle span:not(:nth-child(2)),
+  :global(html[data-theme='system']) #theme-toggle span:not(:last-child) {
+    display: none;
+  }
+</style>

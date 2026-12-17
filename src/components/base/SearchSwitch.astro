@@ -67,8 +67,21 @@
     searchInput?.dispatchEvent(new Event('input'))
   })
 
-  // 声明 pagefind 类型
-  declare const pagefind: any
+  async function loadSearch() {
+    const url = '/pagefind/pagefind.js'
+    const engine = await import(/* @vite-ignore */ url)
+    await engine.options({ excerptLength: 20, showSubResults: true })
+    await engine.init()
+    return engine
+  }
+
+  let enginePromise: ReturnType<typeof loadSearch> | undefined
+  function getSearch() {
+    return enginePromise ??= loadSearch().catch((error) => {
+      enginePromise = undefined
+      throw error
+    })
+  }
 
   // 打开搜索面板
   const openSearch = () => {
@@ -76,7 +89,7 @@
     searchMask?.offsetHeight
     searchMask?.classList.remove('opacity-0')
     searchInput?.focus()
-    // 移除了 document.body.style.overflow = 'hidden'
+    if (import.meta.env.PROD) void getSearch().catch(() => {})
   }
 
   // 关闭搜索面板
@@ -95,6 +108,8 @@
     if (searchResults) searchResults.innerHTML = ''
       searchMask?.classList.add('hidden')
   }
+
+  document.addEventListener('astro:before-swap', closeSearchIn)
 
   // 点击开关
   searchSwitch?.addEventListener('click', openSearch)
@@ -141,12 +156,23 @@
     }
     if (import.meta.env.PROD) {
       const pagefindQuery = exactMode ? `"${q}"` : q
-      const search = await pagefind.debouncedSearch(pagefindQuery)
+      let search
+      try {
+        if (searchResults) searchResults.textContent = '搜索中…'
+        const pagefind = await getSearch()
+        if (reqId !== searchReqId || searchInput.value.trim() !== q) return
+        search = await pagefind.debouncedSearch(pagefindQuery)
+      } catch {
+        if (searchResults && reqId === searchReqId && searchInput.value.trim() === q) {
+          searchResults.textContent = '搜索加载失败，请重新输入关键词重试。'
+        }
+        return
+      }
 
       // 如果期间产生了新的请求，丢弃本次结果，避免重复提示或错位渲染
       if (reqId !== searchReqId || searchInput?.value.trim() !== q) return
 
-      // 添加结果长度判断
+      if (searchResults) searchResults.textContent = ''
       if (!search?.results || search.results.length === 0) {
         const noResults = document.createElement('div')
         noResults.className = 'search-results-item py-8'
@@ -163,6 +189,7 @@
       if(search?.results){
         for (const result of search?.results) {
         const data = await result.data()
+        if (reqId !== searchReqId || searchInput.value.trim() !== q) return
         // 显示主结果
         const resultItem = document.createElement('a')
         resultItem.href = data.url
@@ -211,21 +238,3 @@
 
   searchInput?.addEventListener('input', handleInput)
 </script>
-
-{import.meta.env.PROD &&
-  <script is:inline define:vars={{scriptUrl: ('/pagefind/pagefind.js')}}>
-    async function loadPagefind() {
-      const pagefind = await import(scriptUrl)
-
-      await pagefind.options({
-        'excerptLength': 20,
-        'showSubResults': true,
-      })
-
-      pagefind.init()
-      window.pagefind = pagefind
-      pagefind.search('')
-    }
-
-    if (!window.pagefind) loadPagefind()
-  </script>}
