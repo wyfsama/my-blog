@@ -67,7 +67,7 @@ const ThemeToggle = () => {
           animate={controlsSun}
           transition={{ duration: 0.2, ease: 'easeInOut' }}
         >
-          <span className="icon-[tabler--sun-filled] size-5"></span>
+          <span className="icon-[tabler--moon] size-5"></span>
         </motion.div>
         <motion.div
           className="absolute inset-0"
@@ -85,7 +85,7 @@ const ThemeToggle = () => {
           animate={controlsMoon}
           transition={{ duration: 0.2, ease: 'easeInOut' }}
         >
-          <span className="icon-[tabler--moon-filled] size-5"></span>
+          <span className="icon-[tabler--sun] size-5"></span>
         </motion.div>
       </motion.div>
     </button>

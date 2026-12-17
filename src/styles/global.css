@@ -65,22 +65,22 @@
     --font-geist-mono: 'GeistMono', 'Input Mono', 'Fira Code', 'ShangguSansSC-VF', monospace;
 
     /* 基础色调 */
-    --background: 255 100% 100%;
-    --foreground: 225 15% 12%;
+    --background: 48 38.46% 97.45%;
+    --foreground: 20 2.86% 20.59%;
 
     /* 交互状态 */
-    --accent: 220 25% 94%;
-    --accent-foreground: 225 15% 12%;
+    --accent: 48 20% 92%;
+    --accent-foreground: 20 2.86% 20.59%;
 
     /* 主要强调色 */
-    --primary: 225 15% 12%;
+    --primary: 20 2.86% 20.59%;
     --primary-foreground: 220 30% 98%;
 
     /* 弱化元素 */
-    --muted: 220 25% 92%;
-    --muted-foreground: 225 10% 40%;
-    --border: 220 20% 90%;
-    --ring: 225 15% 12%;
+    --muted: 48 20% 92%;
+    --muted-foreground: 96 2.33% 42.16%;
+    --border: 60 10.11% 82.55%;
+    --ring: 20 2.86% 20.59%;
 
     /* 标签系统 */
     --tag-bg: 220 25% 96%;

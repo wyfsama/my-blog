@@ -1,88 +1,87 @@
 ---
-import { SITE, SKILLSSHOWCASE_CONFIG, SOCIAL_LINKS } from '~/config.ts'
-import { GITHUB_CONFIG, POSTS_CONFIG } from '~/config.ts'
 import Layout from '~/layouts/Layout.astro'
-import SectionDivider from '~/components/base/SectionDivider.astro'
-import GithubContributions from '~/components/base/GithubContributions.tsx'
-import SocialLink from '~/components/base/SocialLink.astro'
-import List from '~/components/posts/card/List.astro'
-import SkillsShowcase from '~/components/base/SkillsShowcase.astro'
-import { getNumPosts, getPinnedPosts } from '~/lib/data'
+import { SITE, POSTS_CONFIG } from '~/config'
+import { getNumPosts } from '~/lib/data'
 
-const { ENABLED, GITHUB_USERNAME, TOOLTIP_ENABLED } = GITHUB_CONFIG
-const { size, type } = POSTS_CONFIG.homePageConfig
-const { SKILLS_ENABLED, SKILLS_DATA } = SKILLSSHOWCASE_CONFIG
-
-let showPosts = []
-const pinnedPosts = await getPinnedPosts()
-const hasPinnedPosts = pinnedPosts.length > 0
-if (hasPinnedPosts) {
-  showPosts = pinnedPosts
-} else {
-  showPosts = await getNumPosts(size)
-}
+const posts = await getNumPosts(POSTS_CONFIG.homePageConfig.size)
 ---
 
-<Layout title="关于我" description={SITE.description}>
-  <div class="relative z-[1]">
-    <div class="py-8 pb-10 px-6 sm:px-8">
-      <h1 class="flex flex-col gap-2">
-        <span class="text-4xl sm:text-5xl tracking-tight">{SITE.title}</span>
-        <span class="text-muted-foreground font-light text-xl sm:text-2xl block tracking-wide text-balance">
-          一个简单、现代的博客
-        </span>
-      </h1>
-      <div class="pro text-muted-foreground text-pretty">
-        <p>用来写文章、放项目，也记下日常。版式干净，阅读优先。</p>
-        <p>
-          基于 Astro，样式用 Tailwind CSS。支持明暗主题、多种文章布局，以及 GitHub 贡献图。灵感来自
-          <a href="https://github.com/needim" target="_blank" rel="nofollow noreferrer">@needim</a>，由
-          <a href="https://github.com/Dnzzk2" target="_blank" rel="nofollow noreferrer">@Dnzzk2</a> 重新设计。
-        </p>
+<Layout title={SITE.title} description={SITE.description}>
+  <div class="px-6 sm:px-8">
+    <h1 aria-label={SITE.title}>9<span aria-hidden="true"><sup>3</sup><sub>4</sub></span></h1>
+    <p>介于九与十之间。</p>
+    <section aria-labelledby="recent">
+      <div class="flex items-center justify-between border-b border-border pb-3 mb-3">
+        <h2 id="recent" class="font-sans text-lg sm:text-xl font-semibold">最近文章</h2>
+        <a href="/posts" class="text-sm text-muted-foreground hover:text-foreground">全部文章 ↗</a>
       </div>
-      <div class="mt-6 flex gap-6">
-        {
-          SOCIAL_LINKS.map((item) => {
-            return <SocialLink href={item.url} icon={item.icon} aria-label={`${item.name} 链接`} count={item.count} label="关注" />
-          })
-        }
-      </div>
-    </div>
-    {
-      ENABLED && (
-        <>
-          <SectionDivider />
-          <div class="py-8 pb-10 px-6 max-md:px-6">
-            <div class="px-2 max-md:px-0">
-              <h2 class="text-2xl sm:text-3xl">动态</h2>
-              <p class="text-muted-foreground mb-6 mt-1">过去一年的 GitHub 贡献：</p>
-            </div>
-            <GithubContributions username={GITHUB_USERNAME} tooltipEnabled={TOOLTIP_ENABLED} client:load transition:animate="none" />
-          </div>
-        </>
-      )
-    }
-    {
-      SKILLS_ENABLED && SKILLS_DATA.length > 0 && (
-        <>
-          <SectionDivider />
-          <div class="py-8 pb-10 px-6 max-md:px-6">
-            <div class="px-2 max-md:px-0">
-              <h2 class="text-2xl sm:text-3xl tracking-tight">技能</h2>
-              <p class="text-muted-foreground mb-6 mt-1">常用的语言和工具：</p>
-            </div>
-            <SkillsShowcase skillsData={SKILLS_DATA} />
-          </div>
-        </>
-      )
-    }
-    <SectionDivider />
-    <div class="py-8 pb-10 px-6 sm:px-8">
-      <h2 class="text-2xl sm:text-3xl tracking-tight">文章</h2>
-      <p class="text-muted-foreground mb-6 mt-1">
-        {hasPinnedPosts ? '置顶' : '最近'}的 {showPosts.length} 篇，可以看看。
-      </p>
-      <List posts={showPosts} {type} coverLayout={POSTS_CONFIG.homePageConfig?.coverLayout} />
-    </div>
+      {
+        posts.map(({ id, data }) => {
+          const date = data.pubDate.toISOString().slice(0, 10)
+          return (
+            <a href={`/posts/${id}/`} class="entry group flex items-baseline justify-between gap-4 py-3 sm:py-4">
+              <span class="sm:text-lg group-hover:underline underline-offset-4">{data.title}</span>
+              <time datetime={date} class="shrink-0 text-xs sm:text-base text-muted-foreground tabular-nums">
+                {date.replaceAll('-', '.')}
+              </time>
+            </a>
+          )
+        })
+      }
+    </section>
   </div>
 </Layout>
+
+<style>
+  h1 {
+    display: flex;
+    align-items: center;
+    margin: clamp(3rem, 7vw, 5rem) 0 1rem -0.035em;
+    font:
+      400 clamp(6.25rem, 11vw, 9rem)/0.92 'Times New Roman',
+      'Songti SC',
+      serif;
+  }
+  h1 span {
+    position: relative;
+    width: 0.49em;
+    height: 0.69em;
+    margin-left: 0.01em;
+  }
+  h1 span::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 48%;
+    width: 0.018em;
+    height: 100%;
+    background: currentColor;
+    transform: rotate(38deg);
+  }
+  sup,
+  sub {
+    position: absolute;
+    font-size: 0.45em;
+    line-height: 0.8;
+  }
+  sup {
+    top: 0;
+    left: 0;
+  }
+  sub {
+    top: auto;
+    bottom: 0;
+    right: 0;
+  }
+  p {
+    font:
+      400 clamp(1.17rem, 2vw, 1.5rem)/1.6 'Songti SC',
+      'STSong',
+      SimSun,
+      serif;
+    letter-spacing: 0.12em;
+  }
+  section {
+    margin: clamp(4rem, 8vw, 5.75rem) 0 6rem;
+  }
+</style>

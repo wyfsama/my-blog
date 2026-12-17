@@ -27,14 +27,10 @@ const documentTitle = title === SITE.title ? SITE.title : `${title} | ${SITE.tit
   <body class="flex flex-col">
     <Header />
     <div class="grow flex">
-      <main class="relative border-x border-border/50 global-layout-width mx-auto grow min-w-0">
+      <main class="relative global-layout-width mx-auto grow min-w-0">
         <slot />
       </main>
     </div>
     <Footer />
-    <div
-      class="safari-hidden pointer-events-none bg-white dark:bg-black fixed z-50 bottom-0 left-0 h-28 [mask-image:linear-gradient(transparent,#000000)] w-full"
-    >
-    </div>
   </body>
 </html>

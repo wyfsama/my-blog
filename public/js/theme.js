@@ -1,6 +1,6 @@
 ;(function () {
   const STORAGE_KEY = 'theme'
-  const LIGHT_THEME_COLOR = '#FFFFFF'
+  const LIGHT_THEME_COLOR = '#FBFAF6'
   const DARK_THEME_COLOR = '#09090b'
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)')
   const isMobileViewport = window.matchMedia('(max-width: 767px)')
@@ -8,7 +8,7 @@
 
   function getStoredTheme() {
     const theme = localStorage.getItem(STORAGE_KEY)
-    return theme === 'light' || theme === 'dark' || theme === 'system' ? theme : 'system'
+    return theme === 'light' || theme === 'dark' || theme === 'system' ? theme : 'light'
   }
 
   function resolveIsDark(theme) {

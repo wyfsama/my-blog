@@ -15,11 +15,11 @@ import type {
 //--- Readme Page Config ---
 export const SITE: Site = {
   title: '9¾',
-  description: '....',
-  website: 'https://litos.vercel.app/',
+  description: 'wyfsama 的前端笔记与日常随记。',
+  website: import.meta.env?.PUBLIC_SITE_URL || 'https://wyfsama.github.io/',
   lang: 'zh-CN',
   base: '/',
-  author: 'Dnzzk2',
+  author: 'wyfsama',
   ogImage: '/og-image.webp',
   transition: false,
   themeAnimation: true,
@@ -42,7 +42,7 @@ export const HEADER_LINKS: Link[] = [
 
 export const FOOTER_LINKS: Link[] = [
   {
-    name: '关于我',
+    name: '首页',
     url: '/',
   },
   {
@@ -67,7 +67,7 @@ export const FOOTER_LINKS: Link[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     name: 'github',
-    url: 'https://github.com/Dnzzk2',
+    url: 'https://github.com/wyfsama',
     icon: 'icon-[ri--github-fill]',
     count: 20,
   },
@@ -214,18 +214,18 @@ export const SKILLSSHOWCASE_CONFIG: SkillsShowcaseConfig = {
 
 export const GITHUB_CONFIG: GithubConfig = {
   ENABLED: true,
-  GITHUB_USERNAME: 'Dnzzk2',
+  GITHUB_USERNAME: 'wyfsama',
   TOOLTIP_ENABLED: true,
 }
 
 //--- Posts Page Config ---
 export const POSTS_CONFIG: PostConfig = {
   title: '文章',
-  description: 'Dnzzk2 的文章',
+  description: 'wyfsama 的文章',
   introduce: '在这里记录用法和随笔。',
-  author: 'Dnzzk2',
+  author: 'wyfsama',
   homePageConfig: {
-    size: 2,
+    size: 4,
     type: 'compact',
   },
   postPageConfig: {
@@ -252,14 +252,14 @@ export const POSTS_CONFIG: PostConfig = {
 }
 
 export const COMMENT_CONFIG: CommentConfig = {
-  enabled: true,
+  enabled: false,
   system: 'gitalk',
   gitalk: {
     clientID: import.meta.env.PUBLIC_GITHUB_CLIENT_ID,
     clientSecret: import.meta.env.PUBLIC_GITHUB_CLIENT_SECRET,
     repo: 'gitalk-comment',
-    owner: 'Dnzzk2',
-    admin: ['Dnzzk2'],
+    owner: 'wyfsama',
+    admin: ['wyfsama'],
     language: 'zh-CN',
     perPage: 5,
     pagerDirection: 'last',
